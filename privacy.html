@@ -1,305 +1,593 @@
-<!doctype html>
-<html lang="en">
+<!DOCTYPE html>
+<html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Privacy Policy - FUN SMITH</title>
-  <style>
-    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="icons/funsmith-logo.png">
+    <title>Privacy Policy - FUN SMITH</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <style>
     :root {
-      --ink: #24272d;
-      --muted: #626a75;
-      --line: #e2e5ea;
-      --page: #f6f7f9;
+      --ink: #171a21;
+      --muted: #5b6470;
+      --line: #e3e6ec;
+      --page: #f7f8fa;
       --orange: #ff971f;
+      --orange-deep: #f07e00;
+      --card: #ffffff;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
-      margin: 0;
-      font-family: Arial, Helvetica, sans-serif;
+      font-family: "Manrope", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
       color: var(--ink);
       background: var(--page);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .topbar {
-      height: 70px;
+    a { text-decoration: none; color: inherit; }
+
+    /* ===== 顶部导航（毛玻璃吸顶） ===== */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      background: rgba(247, 248, 250, .82);
+      border-bottom: 1px solid rgba(227, 230, 236, .8);
+    }
+
+    .nav-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 68px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      padding: 0 42px;
-      background: #fff;
-      border-bottom: 1px solid #dadde2;
     }
 
     .brand {
-      font-size: 20px;
-      font-weight: 800;
-      color: #2c2f35;
-      text-decoration: none;
-    }
-
-    .nav {
       display: flex;
       align-items: center;
-      gap: 26px;
-      white-space: nowrap;
-    }
-
-    .nav a {
-      color: #24272d;
-      font-size: 13px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .nav .submit-link {
-      border-radius: 4px;
-      background: var(--orange);
-      color: #fff;
-      padding: 12px 18px;
-    }
-
-    .hero {
-      min-height: 220px;
-      display: grid;
-      place-items: center;
-      text-align: center;
-      padding: 54px 24px;
-      color: #fff;
-      background:
-        linear-gradient(90deg, rgba(42, 24, 18, .82), rgba(139, 98, 82, .62), rgba(232, 175, 156, .74)),
-        radial-gradient(circle at 72% 38%, rgba(255, 220, 185, .58), transparent 36%),
-        linear-gradient(135deg, #2b201d, #aa7f6e 58%, #e9b8a8);
-    }
-
-    .hero h1 {
-      margin: 0;
-      font-size: 31px;
-      line-height: 1.2;
+      gap: 12px;
       font-weight: 800;
+      font-size: 19px;
+      letter-spacing: .02em;
     }
 
-    .content {
-      width: min(1120px, calc(100% - 48px));
-      margin: 34px auto 54px;
-      padding: 44px 52px;
-      background: #fff;
-      border: 1px solid var(--line);
-      box-shadow: 0 8px 22px rgba(28, 35, 43, .1);
-    }
-
-    .content p {
-      margin: 0 0 18px;
-      color: var(--muted);
-      font-size: 15px;
-      line-height: 1.8;
-    }
-
-    .content h2 {
-      margin: 30px 0 12px;
-      color: var(--ink);
-      font-size: 20px;
-      line-height: 1.3;
-    }
-
-    .footer-links {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      align-items: center;
-      min-height: 54px;
-      padding: 0 max(24px, calc((100vw - 1520px) / 2));
-      background: #4b4b4b;
+    .brand-mark {
+      width: 34px; height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--orange), #ffb45e);
       color: #fff;
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      text-align: center;
+      display: grid; place-items: center;
+      font-size: 16px;
+      box-shadow: 0 6px 14px rgba(255, 151, 31, .35);
     }
 
-    .footer-links a,
-    .footer-links div {
-      color: #fff;
-      text-decoration: none;
-    }
+    .nav-links { display: flex; align-items: center; gap: 8px; }
 
-    .copyright {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 24px;
-      min-height: 56px;
-      padding: 0 24px;
-      background: #292929;
-      color: #fff;
+    .nav-links a {
+      padding: 9px 16px;
+      border-radius: 999px;
       font-size: 14px;
       font-weight: 700;
+      color: var(--muted);
+      transition: color .2s, background .2s;
     }
 
-    .lang {
-      color: #aeb3bb;
-      font-weight: 500;
+    .nav-links a:hover { color: var(--ink); background: rgba(23, 26, 33, .05); }
+
+    .nav-cta {
+      margin-left: 8px;
+      padding: 10px 20px !important;
+      color: #fff !important;
+      background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+      box-shadow: 0 6px 16px rgba(255, 151, 31, .32);
     }
 
-    body {
-      background:
-        radial-gradient(circle at 15% 18%, rgba(88, 76, 171, .45), transparent 25%),
-        radial-gradient(circle at 86% 26%, rgba(62, 239, 208, .32), transparent 28%),
-        linear-gradient(135deg, #2b1d66 0%, #1b5482 46%, #2db3a8 100%);
-      background-attachment: fixed;
-    }
+    .nav-cta:hover { filter: brightness(1.06); background: linear-gradient(135deg, var(--orange), var(--orange-deep)) !important; }
 
-    .topbar {
-      padding: 0 max(28px, calc((100vw - 1210px) / 2));
-      background: rgba(45, 30, 104, .96);
-      border-bottom: 1px solid rgba(64, 239, 208, .16);
-      box-shadow: 0 12px 28px rgba(15, 21, 54, .16);
-      backdrop-filter: blur(12px);
-    }
-
-    .brand {
-      color: #fff;
-    }
-
-    .nav a {
-      color: rgba(255, 255, 255, .86);
-    }
-
-    .nav a:hover {
-      color: #40efd0;
-    }
-
-    .nav .submit-link {
-      border-radius: 6px;
-      background: linear-gradient(135deg, #40efd0, #48e8b5);
-      color: #151a40;
-      box-shadow: 0 10px 26px rgba(64, 239, 208, .24);
-    }
-
+    /* ===== Hero：左侧文案 + 右侧悬浮图标拼贴 ===== */
     .hero {
       position: relative;
       overflow: hidden;
-      min-height: 280px;
       background:
-        radial-gradient(circle at 16% 34%, rgba(255, 255, 255, .14) 0 2px, transparent 3px),
-        radial-gradient(circle at 82% 44%, rgba(255, 255, 255, .14) 0 2px, transparent 3px),
-        linear-gradient(135deg, rgba(45, 30, 104, .94), rgba(28, 92, 132, .93) 48%, rgba(47, 188, 173, .9));
+        radial-gradient(900px 460px at 88% -10%, rgba(255, 151, 31, .16), transparent 62%),
+        radial-gradient(760px 420px at -8% 30%, rgba(96, 91, 255, .10), transparent 60%),
+        radial-gradient(700px 500px at 55% 115%, rgba(255, 170, 60, .10), transparent 62%),
+        linear-gradient(180deg, #fbfbfd 0%, #f7f8fa 100%);
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(23,26,33,.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(23,26,33,.032) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 25%, transparent 78%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 70% at 50% 0%, #000 25%, transparent 78%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 96px 28px 88px;
+      display: grid;
+      grid-template-columns: 1.15fr .85fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 12px rgba(28, 35, 43, .06);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 26px;
+    }
+
+    .eyebrow .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--orange);
+      box-shadow: 0 0 0 4px rgba(255, 151, 31, .18);
     }
 
     .hero h1 {
-      font-size: clamp(32px, 4vw, 48px);
-      text-shadow: 0 18px 40px rgba(18, 23, 55, .3);
+      font-size: clamp(38px, 5.4vw, 64px);
+      font-weight: 900;
+      line-height: 1.08;
+      letter-spacing: -.01em;
+      margin-bottom: 20px;
     }
 
+    .hero h1 .grad {
+      background: linear-gradient(100deg, var(--orange), #ff5e8e 55%, #6c5cff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero .sub {
+      font-size: clamp(15px, 1.8vw, 18px);
+      color: var(--muted);
+      max-width: 480px;
+      margin-bottom: 34px;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 15px 30px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 800;
+      transition: transform .2s, box-shadow .2s, filter .2s;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--orange), var(--orange-deep));
+      box-shadow: 0 10px 24px rgba(255, 151, 31, .38);
+    }
+
+    .btn-primary:hover { filter: brightness(1.05); }
+
+    .btn-ghost {
+      color: var(--ink);
+      background: #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 12px rgba(28, 35, 43, .05);
+    }
+
+    /* 数据条 */
+    .stats {
+      display: flex;
+      gap: 40px;
+      margin-top: 44px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .stat b {
+      display: block;
+      font-size: 26px;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .stat span {
+      font-size: 12.5px;
+      color: var(--muted);
+      font-weight: 600;
+      letter-spacing: .04em;
+    }
+
+    /* 悬浮图标拼贴 */
+    .collage {
+      position: relative;
+      height: 420px;
+    }
+
+    .collage img {
+      position: absolute;
+      width: 112px; height: 112px;
+      border-radius: 26px;
+      object-fit: cover;
+      box-shadow: 0 18px 40px rgba(28, 35, 43, .22);
+      border: 4px solid #fff;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .collage img:nth-child(1) { width: 148px; height: 148px; left: 12%; top: 20%; animation-delay: 0s; z-index: 3; }
+    .collage img:nth-child(2) { width: 108px; height: 108px; right: 6%; top: 4%; animation-delay: -1.6s; transform: rotate(6deg); }
+    .collage img:nth-child(3) { width: 96px; height: 96px; right: 22%; top: 42%; animation-delay: -3.2s; transform: rotate(-7deg); }
+    .collage img:nth-child(4) { width: 120px; height: 120px; left: 34%; bottom: 2%; animation-delay: -2.2s; transform: rotate(5deg); z-index: 2; }
+    .collage img:nth-child(5) { width: 100px; height: 100px; right: 2%; bottom: 12%; animation-delay: -4.4s; transform: rotate(-5deg); }
+
+    @keyframes float {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -12px; }
+    }
+
+    .collage::before {
+      content: "";
+      position: absolute;
+      left: 20%; top: 12%; right: 10%; bottom: 10%;
+      background: radial-gradient(closest-side, rgba(255, 151, 31, .14), transparent);
+      filter: blur(6px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .collage img { animation: none; }
+    }
+
+    /* ===== 内容区 ===== */
     .content {
-      background: rgba(255, 255, 255, .95);
-      border: 1px solid rgba(255, 255, 255, .34);
-      border-radius: 10px;
-      box-shadow: 0 24px 70px rgba(12, 25, 60, .26);
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 84px 28px 72px;
     }
 
-    .footer-links {
-      background: rgba(34, 26, 76, .95);
+    .sec-head { margin-bottom: 34px; }
+
+    .kicker {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: .22em;
+      color: var(--orange-deep);
+      text-transform: uppercase;
+      margin-bottom: 12px;
     }
 
-    .copyright {
-      background: #191631;
+    .sec-head h2 {
+      font-size: clamp(26px, 3.6vw, 38px);
+      font-weight: 900;
+      letter-spacing: -.01em;
     }
 
-    @media (max-width: 760px) {
-      .topbar {
-        height: auto;
-        min-height: 64px;
-        padding: 14px 18px;
-        flex-direction: column;
-        align-items: flex-start;
-      }
-
-      .nav {
-        width: 100%;
-        justify-content: space-between;
-        gap: 12px;
-      }
-
-      .nav a {
-        font-size: 12px;
-      }
-
-      .nav .submit-link {
-        padding: 10px 12px;
-      }
-
-      .hero h1 {
-        font-size: 26px;
-      }
-
-      .content {
-        width: min(100% - 28px, 720px);
-        padding: 30px 22px;
-      }
-
-      .footer-links {
-        grid-template-columns: 1fr;
-        gap: 12px;
-        padding: 18px 24px;
-      }
-
-      .copyright {
-        flex-wrap: wrap;
-        gap: 10px 18px;
-        padding: 16px 24px;
-        text-align: center;
-      }
+    .sec-head p {
+      color: var(--muted);
+      font-size: 15.5px;
+      margin-top: 10px;
+      max-width: 640px;
     }
 
-    .content { overflow-wrap: anywhere; }
-    .content h3 { margin: 24px 0 12px; font-size: 17px; line-height: 1.5; }
-    .content ul, .content ol { padding-left: 24px; color: var(--muted); font-size: 15px; line-height: 1.8; }
-    .content li { margin-bottom: 8px; }
-    .content a { color: #165a85; text-underline-offset: 3px; }
-    .content blockquote { margin: 24px 0; padding: 16px 20px; border-left: 4px solid #248f89; background: #eef7f6; }
-    .content blockquote p:last-child { margin-bottom: 0; }
-    .content hr { margin: 28px 0; border: 0; border-top: 1px solid var(--line); }
-    .table-scroll { max-width: 100%; overflow-x: auto; margin: 18px 0 24px; }
-    .content table { width: 100%; min-width: 560px; border-collapse: collapse; color: var(--muted); font-size: 14px; line-height: 1.7; }
-    .content th, .content td { padding: 12px 14px; border: 1px solid var(--line); text-align: left; vertical-align: top; }
-    .content th { background: #edf3f7; color: var(--ink); }
-    .content h2 { scroll-margin-top: 24px; }
-  </style>
+    .games {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      gap: 22px;
+    }
+
+    .game {
+      display: flex;
+      flex-direction: row;
+      gap: 20px;
+      align-items: flex-start;
+      padding: 28px 26px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      box-shadow: 0 2px 8px rgba(28, 35, 43, .05);
+      transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease;
+    }
+
+    .game:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 44px rgba(28, 35, 43, .13);
+      border-color: rgba(255, 151, 31, .45);
+    }
+
+    .game img {
+      width: 92px; height: 92px;
+      border-radius: 22px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(28, 35, 43, .18);
+    }
+
+    .g-body { display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+
+    .g-tag {
+      width: fit-content;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--orange-deep);
+      background: rgba(255, 151, 31, .10);
+      border: 1px solid rgba(255, 151, 31, .28);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .game h3 { font-size: 16.5px; font-weight: 800; line-height: 1.35; }
+
+    .game p { font-size: 13.5px; color: var(--muted); flex: 1; }
+
+    .g-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--orange-deep);
+    }
+
+    .g-link:hover { text-decoration: underline; }
+
+    /* ===== 关于 ===== */
+    .about {
+      margin-top: 76px;
+      border-radius: 26px;
+      padding: 56px 52px;
+      background:
+        radial-gradient(600px 300px at 12% 0%, rgba(255, 151, 31, .12), transparent 60%),
+        radial-gradient(600px 300px at 90% 100%, rgba(108, 92, 255, .10), transparent 60%),
+        #fff;
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 24px rgba(28, 35, 43, .06);
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .about h2 { font-size: clamp(22px, 3vw, 30px); font-weight: 900; margin-bottom: 14px; }
+
+    .about p { color: var(--muted); font-size: 15px; margin-bottom: 12px; }
+
+    .about .mail { color: var(--orange-deep); font-weight: 800; }
+
+    .about-facts { display: grid; gap: 12px; }
+
+    .fact {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 18px;
+      background: var(--page);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      font-size: 13.5px;
+    }
+
+    .fact span { color: var(--muted); font-weight: 600; }
+
+    .fact b { font-weight: 800; text-align: right; }
+
+    /* ===== 页脚 ===== */
+    footer { margin-top: 84px; }
+
+
+    .footer-links a, .footer-links div { color: #fff; }
+
+
+
+    /* ===== 响应式 ===== */
+    @media (max-width: 920px) {
+      .hero-inner { grid-template-columns: 1fr; padding: 64px 24px 56px; }
+      .collage { height: 340px; }
+      .about { grid-template-columns: 1fr; padding: 40px 28px; }
+      .stats { gap: 28px; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .content { padding: 60px 20px 48px; }
+      .game { flex-direction: column; }
+      .footer-links { grid-template-columns: 1fr; gap: 10px; padding: 18px 0; }
+      .stats { flex-wrap: wrap; gap: 20px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { transition: none !important; animation: none !important; }
+    }
+    
+    /* ===== 文档页追加（沿用 v5 设计令牌） ===== */
+    .doc-hero {
+      padding: 76px 24px 58px;
+      text-align: center;
+      background:
+        radial-gradient(760px 380px at 85% -20%, rgba(255, 151, 31, .15), transparent 62%),
+        radial-gradient(640px 340px at 0% 40%, rgba(96, 91, 255, .09), transparent 60%),
+        linear-gradient(180deg, #fbfbfd 0%, var(--page) 100%);
+    }
+
+    .doc-hero h1 {
+      font-size: clamp(30px, 4.6vw, 46px);
+      font-weight: 900;
+      letter-spacing: -.01em;
+    }
+
+    .doc-hero p {
+      color: var(--muted);
+      margin-top: 12px;
+      font-size: 14.5px;
+      font-weight: 600;
+    }
+
+    .doc-wrap {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 46px 24px 72px;
+    }
+
+    .doc {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 52px 56px;
+      box-shadow: 0 8px 24px rgba(28, 35, 43, .06);
+    }
+
+    .doc h2 {
+      font-size: 20px;
+      font-weight: 800;
+      margin: 36px 0 14px;
+      padding-left: 14px;
+      border-left: 3px solid var(--orange);
+    }
+
+    .doc h2:first-child { margin-top: 0; }
+
+    .doc h3 { margin: 26px 0 12px; font-size: 17px; line-height: 1.5; }
+
+    .doc p { margin: 0 0 16px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+
+    .doc li { color: var(--muted); font-size: 15px; }
+
+    .doc a { color: var(--orange-deep); font-weight: 700; }
+
+    .doc ul { margin: 0 0 16px; padding-left: 22px; list-style: disc outside; }
+
+    .doc ol { margin: 0 0 16px; padding-left: 26px; list-style: decimal outside; }
+
+    .doc li::marker { color: var(--orange); }
+
+    .table-scroll { max-width: 100%; overflow-x: auto; margin: 18px 0 24px; border: 1px solid var(--line); border-radius: 14px; background: #fff; }
+
+    .doc table { width: 100%; min-width: 560px; border-collapse: collapse; color: var(--muted); font-size: 14px; line-height: 1.7; }
+
+    .doc th, .content table th {
+      background: var(--page);
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .doc th, .doc td, .content table th, .content table td {
+      border-bottom: 1px solid var(--line);
+      padding: 12px 16px;
+      text-align: left;
+    }
+
+    @media (max-width: 640px) {
+      .doc { padding: 32px 22px; }
+    }
+
+    /* ===== 浅色页脚 ===== */
+    footer.site-footer {
+      border-top: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 30px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 15px;
+    }
+
+    .footer-links2 { display: flex; gap: 6px; flex-wrap: wrap; }
+
+    .footer-links2 a {
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      transition: color .2s, background .2s;
+    }
+
+    .footer-links2 a:hover { color: var(--ink); background: rgba(28, 35, 43, .05); }
+
+    .footer-copy {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px 26px;
+      color: rgba(90, 100, 112, .75);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    @media (max-width: 640px) {
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <a class="brand" href="index.html">FUN SMITH</a>
-    <nav class="nav" aria-label="Main navigation">
-      <a href="index.html">Home</a>
-      <a href="about.html">About Us</a>
-      <a href="index.html#publishing">Publishing</a>
-      <a href="index.html#support">Support</a>
-      <a class="submit-link" href="index.html#publishing">Submit your game</a>
-    </nav>
-  </header>
-
-  <main>
-    <section class="hero">
-      <h1>Privacy Policy</h1>
-    </section>
-
-    <article class="content">
-<p>Last updated: February 10, 2026 · Effective: February 10, 2026 · Version 1.1</p>
+  <div class="nav-wrap">
+    <div class="nav-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" style="background:#fff;box-shadow:0 4px 10px rgba(23,26,33,.12);"><img src="icons/funsmith-logo.png" alt="FUN SMITH logo" style="width:100%;height:100%;object-fit:contain;border-radius:10px;display:block;"></span>趣匠科技</a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html#games">Our Games</a>
+        <a href="index.html#about">About</a>
+        <a href="privacy.html">Privacy</a>
+        <a class="nav-cta" href="terms.html">Terms of Service</a>
+      </nav>
+    </div>
+  </div>
+  <section class="doc-hero">
+    <h1>Privacy Policy</h1>
+  </section>
+  <main class="doc-wrap">
+    <article class="doc">
+<p>Last updated: November 19, 2026 · Effective: November 19, 2026 · Version 1.2</p>
 <p>CONTENTS</p>
 <ol>
 <li><a href="#section-1">Developer Identity &amp; Covered Applications</a></li>
 <li><a href="#section-2">Summary</a></li>
 <li><a href="#section-3">Information We Collect</a></li>
 <li><a href="#section-4">Accounts and Sign-In</a></li>
-<li><a href="#section-5">Data Storage and Synchronisation</a></li>
+<li><a href="#section-5">Data Storage and Synchronization</a></li>
 <li><a href="#section-6">Third-Party Services &amp; Advertising</a></li>
 <li><a href="#section-7">How We Use Information</a></li>
-<li><a href="#section-8">Legal Bases for Processing (EEA, UK, Switzerland)</a></li>
+<li><a href="#section-8">Legal Bases for Processing (EEA, UK and Switzerland)</a></li>
 <li><a href="#section-9">Your Rights &amp; Choices</a></li>
 <li><a href="#section-10">Children's Privacy</a></li>
 <li><a href="#section-11">Data Retention</a></li>
@@ -311,8 +599,8 @@
 </ol>
 <hr/>
 <h2 id="section-1">1. Developer Identity &amp; Covered Applications</h2>
-<p>This Privacy Policy is issued by <strong>Qujiang (Beijing) Technology Co., Ltd.</strong> (Chinese name: 趣匠(北京)科技有限公司), a company registered in Beijing, China. We publish mobile games on Google Play under the developer name <strong>funsmith</strong>. In this policy, "we", "us" and "our" mean that company, and "the Apps" means every application listed in the register in Section 1.2.</p>
-<h3>1.1 Developer identifiers</h3>
+<p>This Privacy Policy is issued by Funsmith(Beijing) Technology Co., Ltd. (Chinese name: 趣匠(北京)科技有限公司). We publish mobile games on Google Play under the developer name "funsmith" and on the Apple App Store under the developer name "Funsmith(Beijing) Technology Co., Ltd." In this Privacy Policy, "we," "us," and "our" refer to this company, and "Apps" refers to the mobile games covered by this Privacy Policy.</p>
+<h3>1.1 Developer information</h3>
 <div aria-label="Scrollable policy table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -322,66 +610,41 @@
 </thead>
 <tbody>
 <tr>
-<td>Developer name</td>
+<td>Legal entity</td>
+<td>Funsmith(Beijing) Technology Co., Ltd. (趣匠(北京)科技有限公司)</td>
+</tr>
+<tr>
+<td>Google Play developer name</td>
 <td>funsmith</td>
 </tr>
 <tr>
-<td>Legal entity</td>
-<td>Qujiang (Beijing) Technology Co., Ltd. (趣匠(北京)科技有限公司)</td>
-</tr>
-<tr>
-<td>Google Play developer account ID</td>
-<td>914546174224932526</td>
-</tr>
-<tr>
-<td>Registered address</td>
-<td>Room 1007, Building 2, Courtyard 2, 8 Dongsanhuan North Road, Chaoyang District, Beijing 100020, China</td>
+<td>Apple App Store developer name</td>
+<td>Funsmith(Beijing) Technology Co., Ltd.</td>
 </tr>
 <tr>
 <td>Privacy contact</td>
-<td>huijuli2025@gmail.com</td>
+<td><a href="mailto:funjo@funjo.cn">funjo@funjo.cn</a></td>
 </tr>
 <tr>
 <td>Website</td>
-<td>https://funjoysmith.com/</td>
+<td><a href="https://funjoysmith.com/">https://funjoysmith.com/</a></td>
 </tr>
 </tbody>
 </table></div>
-<h3>1.2 Applications covered by this policy</h3>
-<p>This single policy governs every application listed below. Each application's Google Play store listing links to this page.</p>
-<div aria-label="Scrollable policy table" class="table-scroll" role="region" tabindex="0"><table>
-<thead>
-<tr>
-<th scope="col">#</th>
-<th scope="col">Application name on Google Play</th>
-<th scope="col">Package name</th>
-<th scope="col">Platform</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>1</td>
-<td>Tap Block Out: Color Puzzle</td>
-<td>com.funjo.block.puzzle.arrow.escape</td>
-<td>Android</td>
-</tr>
-</tbody>
-</table></div>
-<blockquote>
-<p><strong>One policy, all our games.</strong> If the game you are playing is published by <em>funsmith</em> on Google Play and its store listing links to this page, this policy applies to it — even if it is not yet listed in the table above. The table is a convenience, not a limitation. Where an individual game collects data differently, that game's own store listing and in-app disclosures take precedence for that game.</p>
-</blockquote>
+<h3>1.2 Applications covered by this Privacy Policy</h3>
+<p>This Privacy Policy applies to all mobile games published by us on Google Play and the Apple App Store that link to this Privacy Policy, including current and future releases.</p>
+<p>Certain provisions of this Privacy Policy apply only to games that support the relevant features, such as account registration, cloud synchronization, or in-app purchases.</p>
 <h2 id="section-2">2. Summary</h2>
 <ul>
-<li>You can play without an account. An account is optional and only needed if you want your progress synced or restored across devices (Section 4).</li>
-<li>Our games are supported by advertising. Advertising partners may collect device identifiers and usage data to serve and measure ads.</li>
-<li>Game progress is stored <strong>on your device</strong> by default. If you sign in, a copy is also stored <strong>on our servers</strong> so it can be restored on another device (Section 5).</li>
-<li>We do not sell your personal information.</li>
-<li>You can delete your account and associated server-side data at any time (Section 9.4).</li>
-<li>You can opt out of personalized advertising at any time in your device settings (Section 6.3).</li>
+<li>You can play our Apps without registering or binding a third-party account. In Apps that support server-side game saves, locally saved game progress is automatically uploaded to our servers or cloud service providers. Linking a Google or Apple account is optional.</li>
+<li>Our Apps may display advertising. Advertising partners may collect device identifiers, advertising interaction data, and other information for advertising and measurement purposes, subject to applicable requirements and your privacy choices.</li>
+<li>You can request deletion of your personal information, including if you play without linking a third-party account. Apps that support game accounts provide an in-app option to delete your account and associated personal information, including automatically generated guest accounts, as described in Section 9.4.</li>
+<li>We do not sell personal information in exchange for money.</li>
+<li>You can manage advertising and tracking preferences as described in Section 6.3.</li>
 </ul>
 <h2 id="section-3">3. Information We Collect</h2>
-<h3>3.1 Collected automatically</h3>
-<p>When you use an App, our third-party service providers and we may automatically collect:</p>
+<h3>3.1 Information collected automatically</h3>
+<p>When you use our Apps, we and our third-party partners may collect or receive the following information in connection with the features and services used by the App, subject to applicable laws, platform requirements, and your privacy choices.</p>
 <div aria-label="Scrollable policy table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -392,40 +655,68 @@
 </thead>
 <tbody>
 <tr>
-<td>Device &amp; technical data</td>
-<td>Device model, OS version, language and region settings, screen size, app version</td>
-<td>Render the game correctly, diagnose crashes, maintain compatibility</td>
+<td>Device and technical data</td>
+<td>Device model, operating system and version, language and region settings, screen dimensions, app version, network information, and IP address</td>
+<td>Operate the Apps, diagnose technical issues, maintain compatibility, and support security</td>
 </tr>
 <tr>
 <td>Advertising identifiers</td>
-<td>Google Advertising ID (GAID), App Set ID</td>
-<td>Serve and measure ads, frequency capping, fraud prevention</td>
+<td>Google Advertising ID (GAID) on Android and Identifier for Advertisers (IDFA) on iOS, subject to applicable permissions and user consent</td>
+<td>Deliver and measure advertisements, manage ad frequency, and prevent advertising fraud</td>
+</tr>
+<tr>
+<td>App and device identifiers</td>
+<td>App Set ID on Android, Identifier for Vendor (IDFV) on iOS, and app-specific installation or user identifiers, where applicable</td>
+<td>Analytics, diagnostics, app functionality, security, and fraud prevention</td>
 </tr>
 <tr>
 <td>Approximate location</td>
-<td>Country or region inferred from IP address — not precise GPS location</td>
-<td>Serve region-appropriate ads, comply with local law</td>
+<td>Country or region inferred from IP address or device settings, not precise GPS location</td>
+<td>Provide region-appropriate services and advertising and comply with applicable laws</td>
 </tr>
 <tr>
-<td>Usage data</td>
-<td>Levels started and completed, session length, in-game events, feature interactions</td>
-<td>Understand how games are played, fix problems, improve design</td>
+<td>Usage and gameplay data</td>
+<td>App installation and launch events, session duration, levels started and completed, in-game events, feature interactions, and gameplay statistics</td>
+<td>Understand how the Apps are used, improve gameplay, measure performance, and diagnose problems</td>
+</tr>
+<tr>
+<td>Game save data</td>
+<td>Game progress, level completion, game settings, and game save data associated with an app-specific account or guest identifier, where applicable</td>
+<td>Automatically save and store game progress, maintain game continuity, and enable supported restoration features</td>
+</tr>
+<tr>
+<td>Advertising and attribution data</td>
+<td>Ad requests, impressions, clicks, ad format, advertising revenue, and campaign or attribution information</td>
+<td>Deliver and measure advertisements, monitor advertising quality, analyze advertising revenue, and evaluate and optimize advertising campaigns</td>
 </tr>
 <tr>
 <td>Diagnostic data</td>
-<td>Crash logs, stack traces, performance metrics</td>
-<td>Identify and fix technical faults</td>
+<td>Crash logs, stack traces, performance metrics, app-specific device or user identifiers, and relevant runtime context</td>
+<td>Identify and fix technical faults and improve stability</td>
 </tr>
 <tr>
 <td>Purchase data</td>
-<td>Confirmation that an in-app purchase completed, transaction identifier</td>
-<td>Deliver purchased items, prevent fraud, handle refunds</td>
+<td>Purchased product identifiers, transaction identifiers, purchase status, purchase amount, and currency, where applicable</td>
+<td>Deliver and restore purchased items, verify transactions, prevent fraud, process refunds, analyze revenue, and measure advertising performance</td>
+</tr>
+<tr>
+<td>Notification-related data</td>
+<td>App installation identifiers, push notification registration tokens, and notification-related events, where applicable</td>
+<td>Deliver notifications and measure their delivery or effectiveness</td>
+</tr>
+<tr>
+<td>Privacy preferences</td>
+<td>Consent choices and related privacy signals, where applicable</td>
+<td>Record and communicate privacy preferences and apply relevant data processing restrictions</td>
 </tr>
 </tbody>
 </table></div>
-<p>Our Apps do <strong>not</strong> request access to your precise location, contacts, calendar, photos, camera, microphone, SMS messages, or call logs, and do not collect that data.</p>
-<h3>3.2 Information collected when you sign in (optional)</h3>
-<p>Some of our Apps let you sign in with a third-party account. If you choose to do so, we receive from that provider:</p>
+<p>Our Apps do not request access to your precise GPS location, contacts, calendar, photos, camera, microphone, SMS messages, or call logs, and do not collect such information through those permissions.</p>
+<p>For games that support in-app purchases, payments are processed through Google Play Billing on Android or Apple's In-App Purchase system on iOS. We do not directly collect or have access to your payment card numbers, bank account details, or payment account credentials.</p>
+<p>We may receive transaction information from Google or Apple to verify purchases, deliver purchased content, and support the purposes described above.</p>
+<h3>3.2 Game account identifiers and optional third-party sign-in</h3>
+<p>Where an App uses an automatically generated guest account, an app-specific account identifier may be created and associated with your game profile and automatically uploaded game save data, where applicable, even if you do not link a Google or Apple account.</p>
+<p>Some Apps allow you to sign in with a third-party account. If you choose to do so, we may receive the following information, depending on the sign-in method and the permissions you grant:</p>
 <div aria-label="Scrollable policy table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -438,153 +729,266 @@
 <tr>
 <td>Account identifier</td>
 <td>Google or Apple</td>
-<td>Create and identify your account, link your game progress to it</td>
+<td>Create or identify your account and associate game progress with it</td>
 </tr>
 <tr>
 <td>Email address</td>
-<td>Google or Apple</td>
-<td>Account identification, support, and — only if you opt in — service-related notices</td>
+<td>Google or Apple, where provided</td>
+<td>Account identification and account-related communications</td>
 </tr>
 <tr>
 <td>Display name and profile picture</td>
-<td>Only if you grant permission</td>
-<td>Show your profile inside the game. Optional; the game works without it</td>
+<td>Google or Apple, where provided and permitted</td>
+<td>Display your profile within the App, where supported</td>
 </tr>
 <tr>
-<td>Apple "Hide My Email" relay address</td>
-<td>Apple</td>
-<td>Used in place of your real address if you choose to hide it. We never see your real email in that case</td>
+<td>Apple private relay email address</td>
+<td>Sign in with Apple</td>
+<td>Identify or contact your account if you choose to hide your email address</td>
 </tr>
 </tbody>
 </table></div>
-<p>We do <strong>not</strong> receive your password, your contacts, your Google or Apple account activity, or any other data from those providers. We never post to your account or access other services on your behalf.</p>
-<p><strong>Signing in is optional.</strong> Every App remains fully playable without an account. Where an App supports guest play, your progress stays on your device until you choose to sign in.</p>
+<p>We do not receive your Google or Apple account password or access your contacts or other account activity. We do not post to your account or access unrelated services on your behalf.</p>
+<p>Registering or binding a third-party account is optional.</p>
 <h3>3.3 Information you provide</h3>
-<p>If you email us, we receive your email address and the content of your message. We use it only to reply and to keep a record of the support request, and delete it when no longer needed.</p>
+<p>If you contact us about a privacy-related request or inquiry, we receive your email address and the information you choose to include in your message. We use this information to respond to and process your request.</p>
 <h3>3.4 Data stored on your device</h3>
-<p>Game progress, settings and preferences are stored locally on your device. This local copy exists whether or not you sign in, and uninstalling the App removes it.</p>
+<p>Game progress, settings, and preferences may be stored locally on your device. In Apps that support server-side game saves, locally saved game data is also automatically uploaded as described in Section 5. You may delete locally stored game data by removing the App or clearing its local data where supported by your device, subject to your device's backup and restoration settings.</p>
 <h2 id="section-4">4. Accounts and Sign-In</h2>
-<h3>4.1 Optional accounts</h3>
-<p>An account is <strong>not required</strong> to play our Apps. If you create one, it is used only to identify you across devices, to back up and restore your progress, and to deliver purchases you have made. We do not require an account to show ads or to use the core features of any App.</p>
-<h3>4.2 Sign in with Google / Apple</h3>
-<p>Where an App offers "Sign in with Google" or "Sign in with Apple", authentication is handled by Google LLC or Apple Inc. respectively, under their own privacy policies. We receive only the limited data listed in Section 3.2. You can revoke our access at any time in your Google Account permissions (myaccount.google.com/permissions) or in your Apple ID settings (Settings → Apple ID → Sign in with Apple).</p>
-<h3>4.3 Guest play and linking</h3>
-<p>If you play as a guest and later sign in, we link the account identifier to your existing local progress so you do not lose it. If you sign in on a second device, we may ask which progress you want to keep if the two differ.</p>
+<h3>4.1 Optional account linking</h3>
+<p>We do not require you to register or bind a third-party account to play our Apps. For Apps that support account and cloud synchronization features, an account may be used to identify your game profile across devices, save and restore game progress, and manage purchases where applicable.</p>
+<h3>4.2 Sign in with Google or Apple</h3>
+<p>Where an App offers Sign in with Google or Sign in with Apple, authentication is handled by the respective provider under its privacy policy. We receive the limited account information described in Section 3.2.</p>
+<p>You may manage or revoke third-party account access through your <a href="https://myaccount.google.com/permissions">Google Account permissions</a> or your Apple Account settings, as applicable. Revoking sign-in authorization does not by itself delete your game account. See Section 9.4 for account deletion.</p>
+<h3>4.3 Guest play and account linking</h3>
+<p>Some Apps support guest play or automatically generated guest accounts. In Apps that support server-side game saves, game progress may be associated with your guest account identifier and automatically uploaded even if you have not linked a Google or Apple account. You may choose whether to link a Google or Apple account to access supported account and restoration features.</p>
 <h3>4.4 Deleting your account</h3>
-<p>You can delete your account at any time from within the App (typically Settings → Account → Delete Account), or by emailing <strong>huijuli2025@gmail.com</strong>. Deleting your account removes your account record and your synced progress from our servers. See Section 9.4 for details on what is deleted and what we must retain.</p>
-<h2 id="section-5">5. Data Storage and Synchronisation</h2>
+<p>For Apps that support game accounts, you may request deletion of your account, including an automatically generated guest account, through the in-app account settings or by contacting us at <a href="mailto:funjo@funjo.cn">funjo@funjo.cn</a>. For further information, please refer to Section 9.4.</p>
+<h2 id="section-5">5. Data Storage and Synchronization</h2>
 <h3>5.1 On-device storage</h3>
-<p>Your game progress, settings and preferences are primarily stored on your device. This data is not readable by us unless you sign in and enable synchronisation.</p>
+<p>Game progress, settings, and preferences are saved locally on your device. In Apps that support server-side game saves, game progress is also automatically uploaded to our servers or cloud service providers. Information collected for other purposes, such as analytics, diagnostics, and advertising, is described separately in Sections 3 and 6.</p>
 <h3>5.2 Server-side storage</h3>
-<p>If you sign in, we store a copy of your game progress and the account data described in Section 3.2 on our servers, so that your progress can be restored if you change devices, reinstall an App, or clear your local data. Server-side storage is provided by cloud infrastructure providers acting on our instructions as data processors; they do not use your data for their own purposes.</p>
+<p>For Apps that support server-side game saves, locally saved game progress is automatically uploaded and stored on our servers or those of our cloud infrastructure providers. This processing may occur during normal gameplay and saving operations, including when you play using a guest account. Linking a Google or Apple account is optional and enables supported account and restoration features, including restoring progress when you change devices or reinstall the App, where available.</p>
 <h3>5.3 What is stored where</h3>
 <div aria-label="Scrollable policy table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th scope="col">Data</th>
 <th scope="col">Location</th>
-<th scope="col">Visible to us</th>
+<th scope="col">Accessible to us</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Game progress without sign-in</td>
-<td>Your device only</td>
-<td>No</td>
+<td>Game progress in Apps without server-side game saves</td>
+<td>On your device</td>
+<td>Not through a server-side game save service</td>
 </tr>
 <tr>
-<td>Game progress with sign-in</td>
-<td>Your device and our servers</td>
-<td>Yes, associated with your account</td>
+<td>Game progress in Apps with server-side game saves</td>
+<td>On your device and our servers or cloud service providers</td>
+<td>Yes, where associated with a guest or linked account identifier</td>
 </tr>
 <tr>
-<td>Account identifier, email, display name</td>
-<td>Our servers</td>
-<td>Yes</td>
+<td>Account identifiers, email addresses, and display names, where applicable</td>
+<td>Our servers or authentication and cloud service providers</td>
+<td>Yes, as necessary to provide the relevant features</td>
 </tr>
 <tr>
 <td>Purchase records</td>
-<td>Google Play and our servers</td>
-<td>Yes, as transaction confirmations</td>
+<td>Google Play or Apple App Store, and our servers or relevant third-party service providers, where applicable</td>
+<td>Yes, limited to transaction-related information</td>
 </tr>
 <tr>
-<td>Advertising identifiers</td>
-<td>Collected by our advertising partners</td>
-<td>No direct access</td>
+<td>Analytics, advertising, attribution, diagnostic, and notification-related data</td>
+<td>Our systems or relevant third-party service providers, where applicable</td>
+<td>Where necessary for the purposes described in this Privacy Policy</td>
 </tr>
 </tbody>
 </table></div>
 <h3>5.4 Changes to storage practices</h3>
-<p>We may change how an App stores data — for example, moving from device-only storage to cloud synchronisation, or adopting a new infrastructure provider. This policy already covers server-side storage, so such a change does not require your renewed consent; we will, however, update this policy and its version number, and where the change materially affects your rights we will give notice as described in Section 15.</p>
+<p>In Apps that support server-side game saves, game progress is uploaded automatically. You may choose whether to link a Google or Apple account, but guest play does not necessarily prevent server-side storage of game progress.</p>
+<p>We may update our data storage practices or infrastructure providers to support and improve our Apps. If any material changes affect the processing of your personal information, we will provide appropriate notice and obtain your consent where required by applicable laws or platform requirements.</p>
 <h2 id="section-6">6. Third-Party Services &amp; Advertising</h2>
-<h3>6.1 Service providers</h3>
-<p>We use the following third-party services. Each operates under its own privacy policy and may collect data as described there.</p>
+<h3>6.1 Service providers and partners</h3>
+<p>Our Apps integrate third-party services for advertising, ad mediation, advertising quality monitoring, consent management, attribution, analytics, crash reporting, push notifications, authentication, cloud storage, and in-app purchases, where the relevant features are supported.</p>
+<p>These third-party services may collect or receive information described in Section 3 of this Privacy Policy for the purposes listed below, subject to applicable laws, platform requirements, and your privacy choices. Not every App integrates every service listed below.</p>
 <div aria-label="Scrollable policy table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
 <th scope="col">Service</th>
-<th scope="col">Provider</th>
 <th scope="col">Purpose</th>
-<th scope="col">Privacy policy</th>
+<th scope="col">Privacy Policy</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Google AdMob</td>
-<td>Google LLC</td>
-<td>Displaying and measuring advertisements</td>
-<td>policies.google.com/privacy</td>
+<td>AppLovin MAX</td>
+<td>Advertising and ad mediation</td>
+<td><a href="https://www.applovin.com/privacy/">Privacy Policy</a></td>
 </tr>
 <tr>
-<td>Google Play Services</td>
-<td>Google LLC</td>
-<td>Core platform functionality, in-app purchases, integrity checks</td>
-<td>policies.google.com/privacy</td>
+<td>AppLovin Ad Review / Quality Service</td>
+<td>Advertising quality monitoring and investigation of problematic advertisements</td>
+<td><a href="https://www.applovin.com/privacy/">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>Google AdMob</td>
+<td>Advertising and ad measurement</td>
+<td><a href="https://policies.google.com/privacy">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>Google User Messaging Platform (UMP)</td>
+<td>Present advertising privacy notices and manage consent choices, where applicable</td>
+<td><a href="https://policies.google.com/privacy">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>Meta Audience Network</td>
+<td>Advertising and ad measurement</td>
+<td><a href="https://www.facebook.com/privacy/policy/">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>Mintegral</td>
+<td>Advertising</td>
+<td><a href="https://www.mintegral.com/en/privacy/">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>Liftoff Monetize (Vungle)</td>
+<td>Advertising</td>
+<td><a href="https://liftoff.io/privacy-policy/">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>Unity Ads</td>
+<td>Advertising</td>
+<td><a href="https://unity.com/legal/game-player-and-app-user-privacy-policy">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>ironSource</td>
+<td>Advertising</td>
+<td><a href="https://www.is.com/privacy-policy/">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>Pangle</td>
+<td>Advertising</td>
+<td><a href="https://www.pangleglobal.com/privacy/policy">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>Moloco</td>
+<td>Advertising</td>
+<td><a href="https://www.moloco.com/privacy-policy">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>InMobi</td>
+<td>Advertising</td>
+<td><a href="https://www.inmobi.com/privacy-policy/">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>DT Exchange (Fyber)</td>
+<td>Advertising</td>
+<td><a href="https://www.digitalturbine.com/legal/privacy-policy">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>Chartboost</td>
+<td>Advertising</td>
+<td><a href="https://docs.chartboost.com/en/legal/privacy-policy/">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>Adjust</td>
+<td>Attribution, campaign measurement, and revenue analytics</td>
+<td><a href="https://www.adjust.com/terms/privacy-policy/">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>ThinkingData</td>
+<td>Gameplay analytics and advertising analytics</td>
+<td><a href="https://docs.thinkingdata.io/ta-manual/latest/en/user_guide/privacy_policy.html">Privacy Policy</a></td>
+</tr>
+<tr>
+<td>TikTok App Events SDK (Android only)</td>
+<td>App installation and launch event measurement, in-app advertising revenue reporting, and advertising campaign optimization</td>
+<td><a href="https://ads.tiktok.com/resources/help/article/about-tiktoks-privacy-policy?lang=en">TikTok Privacy Information</a>; <a href="https://www.pangleglobal.com/privacy/policy">Partner Privacy Policies</a></td>
+</tr>
+<tr>
+<td>Firebase Analytics</td>
+<td>Usage analytics and event reporting</td>
+<td><a href="https://firebase.google.com/support/privacy">Privacy Information</a></td>
+</tr>
+<tr>
+<td>Firebase Crashlytics</td>
+<td>Crash reporting and diagnostics</td>
+<td><a href="https://firebase.google.com/support/privacy">Privacy Information</a></td>
+</tr>
+<tr>
+<td>Firebase Cloud Messaging</td>
+<td>Push notification delivery</td>
+<td><a href="https://firebase.google.com/support/privacy">Privacy Information</a></td>
+</tr>
+<tr>
+<td>Firebase Authentication</td>
+<td>Account authentication</td>
+<td><a href="https://firebase.google.com/support/privacy">Privacy Information</a></td>
+</tr>
+<tr>
+<td>Cloud Firestore</td>
+<td>Cloud storage and game progress synchronization</td>
+<td><a href="https://firebase.google.com/support/privacy">Privacy Information</a></td>
+</tr>
+<tr>
+<td>Google Play Services and Google Play Billing</td>
+<td>Platform functionality and in-app purchases</td>
+<td><a href="https://policies.google.com/privacy">Privacy Policy</a></td>
 </tr>
 <tr>
 <td>Google Sign-In</td>
-<td>Google LLC</td>
 <td>Optional account authentication</td>
-<td>policies.google.com/privacy</td>
+<td><a href="https://policies.google.com/privacy">Privacy Policy</a></td>
 </tr>
 <tr>
 <td>Sign in with Apple</td>
-<td>Apple Inc.</td>
-<td>Optional account authentication on iOS</td>
-<td>apple.com/legal/privacy</td>
+<td>Optional account authentication</td>
+<td><a href="https://www.apple.com/legal/privacy/">Privacy Policy</a></td>
 </tr>
 <tr>
-<td>Firebase (Crashlytics, Analytics, Auth, Firestore)</td>
-<td>Google LLC</td>
-<td>Crash reporting, aggregate analytics, authentication, cloud data storage</td>
-<td>firebase.google.com/support/privacy</td>
+<td>Apple StoreKit</td>
+<td>In-app purchases and purchase restoration</td>
+<td><a href="https://www.apple.com/legal/privacy/">Privacy Policy</a></td>
 </tr>
 </tbody>
 </table></div>
+<p>We require third parties with whom we share personal information to provide a level of data protection equivalent to that described in this Privacy Policy and required by applicable laws and platform policies.</p>
 <h3>6.2 Advertising</h3>
-<p>Advertising keeps our games free. Our advertising partners may use cookies, mobile advertising identifiers and similar technologies to serve ads, limit how often you see the same ad, measure ad performance and detect invalid traffic. Ads may be personalized based on your activity across apps and websites over time.</p>
-<p>We do not use the contents of your account, your email address, or your synced game progress to target advertising, and we do not share your email address with advertising partners.</p>
-<h3>6.3 Opting out of personalized advertising</h3>
-<p>You can opt out of personalized advertising, and reset or delete your advertising ID, at any time:</p>
+<p>Advertising helps support our Apps. Our advertising partners may use mobile advertising identifiers, app and device information, advertising interaction data, cookies, SDKs, and similar technologies to deliver ads, manage ad frequency, measure advertising performance, and detect invalid traffic. Where permitted and subject to applicable authorizations, advertisements may be personalized based on activity across apps and websites.</p>
+<p>We do not use your account information, such as your email address, for personalized advertising.</p>
+<p>On iOS, where tracking is used, we request your permission through Apple's App Tracking Transparency (ATT) framework before accessing the Identifier for Advertisers (IDFA) or engaging in tracking as defined by Apple. If you decline or withdraw permission, neither we nor our third-party partners will track you through our games as defined by Apple. Declining tracking permission does not prevent you from accessing or playing our games.</p>
+<h3>6.3 Advertising privacy choices</h3>
+<p>Where required by applicable laws, we request your consent for personalized advertising and related data processing through a consent management platform (CMP).</p>
+<p>You may manage your advertising and tracking preferences through your device settings or contact us at <a href="mailto:funjo@funjo.cn">funjo@funjo.cn</a> regarding withdrawal of consent.</p>
 <ul>
-<li><strong>Android:</strong> Settings → Google → Ads (or Settings → Privacy → Ads, depending on device)</li>
-<li><strong>Google ad settings (web):</strong> adssettings.google.com</li>
+<li><strong>Android:</strong> Settings → Google → Ads or Settings → Privacy → Ads, depending on your device.</li>
+<li><strong>iOS:</strong> Settings → Privacy &amp; Security → Tracking. You can manage or withdraw tracking permission for individual apps at any time.</li>
+<li><strong>Google Ad Settings:</strong> <a href="https://myadcenter.google.com/">https://myadcenter.google.com/</a></li>
 </ul>
-<p>Opting out does not remove ads; it means the ads you see are less relevant to you.</p>
+<p>Declining consent for personalized advertising does not prevent you from playing our games. You may continue to receive non-personalized or limited advertisements where permitted.</p>
+<p>You may manage or disable push notification permissions for our Apps through your device settings.</p>
 <h2 id="section-7">7. How We Use Information</h2>
+<p>We process information for the following purposes, as applicable to the features of each App:</p>
 <ul>
-<li>To provide the Apps and their features, and to save and restore your progress</li>
-<li>To create and maintain your account, and to sync your progress across your devices</li>
-<li>To display advertising, including personalized advertising where permitted</li>
-<li>To process and validate in-app purchases and restore them on a new device</li>
-<li>To diagnose crashes, fix bugs, and improve stability and performance</li>
-<li>To understand, in aggregate, how our games are used so we can improve them</li>
-<li>To detect and prevent fraud, abuse and violations of our terms</li>
-<li>To comply with legal obligations and respond to lawful requests</li>
-<li>To respond to your support enquiries</li>
+<li>To provide, operate, maintain, and improve our Apps and their features.</li>
+<li>To identify game profiles and accounts, automatically save game progress to our servers where supported, and enable account linking and restoration features.</li>
+<li>To deliver advertisements, including personalized advertising where permitted, measure advertising performance, and monitor advertising quality.</li>
+<li>To measure app installations, advertising attribution, campaign effectiveness, and advertising revenue.</li>
+<li>To process, verify, restore, and administer in-app purchases and analyze purchase revenue.</li>
+<li>To understand gameplay and app usage and improve our Apps.</li>
+<li>To diagnose crashes, investigate technical faults, and improve stability and performance.</li>
+<li>To deliver notifications, where supported and permitted by your device settings.</li>
+<li>To record and communicate privacy preferences and apply relevant data processing restrictions.</li>
+<li>To detect and prevent fraud, abuse, security incidents, and violations of applicable terms.</li>
+<li>To comply with legal obligations and respond to lawful requests.</li>
+<li>To respond to privacy-related inquiries and requests.</li>
 </ul>
-<p>We do not use your information for automated decision-making that produces legal or similarly significant effects on you. We do not sell your personal information, and we do not use your account data for advertising purposes.</p>
-<h2 id="section-8">8. Legal Bases for Processing (EEA, UK, Switzerland)</h2>
+<p>We do not sell personal information in exchange for money. We do not use your account information, such as your email address, for personalized advertising.</p>
+<p>We do not use personal information to make solely automated decisions that produce legal or similarly significant effects on you.</p>
+<h2 id="section-8">8. Legal Bases for Processing (EEA, UK and Switzerland)</h2>
+<p>Where applicable, we process personal information under the following legal bases. The legal basis depends on the purpose and circumstances of the processing.</p>
 <div aria-label="Scrollable policy table" class="table-scroll" role="region" tabindex="0"><table>
 <thead>
 <tr>
@@ -594,103 +998,110 @@
 </thead>
 <tbody>
 <tr>
-<td>Delivering the Apps and their core features</td>
-<td>Performance of a contract</td>
+<td>Providing the Apps and requested core features, account functionality, automatic server-side game saves, restoration features, and purchase fulfillment</td>
+<td>Performance of a contract or steps requested before entering into a contract, where applicable</td>
 </tr>
 <tr>
-<td>Creating your account and syncing progress</td>
-<td>Performance of a contract</td>
-</tr>
-<tr>
-<td>Personalized advertising and analytics</td>
+<td>Personalized advertising, advertising-related tracking, and analytics requiring consent</td>
 <td>Your consent</td>
 </tr>
 <tr>
-<td>Non-personalized advertising, fraud prevention, security</td>
-<td>Legitimate interests</td>
+<td>Non-personalized advertising and necessary technical, diagnostic, security, and fraud prevention activities</td>
+<td>Legitimate interests, where permitted and consistent with your rights, or consent where required</td>
 </tr>
 <tr>
-<td>Meeting legal obligations</td>
-<td>Legal obligation</td>
+<td>Recording privacy preferences, responding to privacy requests, and satisfying statutory obligations</td>
+<td>Compliance with legal obligations, where applicable</td>
 </tr>
 </tbody>
 </table></div>
-<p>You may withdraw consent at any time. Withdrawal does not affect the lawfulness of processing carried out before withdrawal. Where an account is necessary to deliver a feature you requested, deleting the account means that feature can no longer be provided.</p>
+<p>Where processing is based on consent, you may withdraw your consent at any time. Withdrawal does not affect the lawfulness of processing carried out before withdrawal. For optional features that depend on account or other data processing, discontinuing use of the feature or deleting your account may affect the availability of that feature.</p>
 <h2 id="section-9">9. Your Rights &amp; Choices</h2>
-<h3>9.1 Rights available to everyone</h3>
-<p>Subject to applicable law, you may ask us to:</p>
+<h3>9.1 Privacy rights</h3>
+<p>Subject to applicable laws, you may have the right to:</p>
 <ul>
-<li>Tell you what personal information we hold about you, and provide a copy</li>
-<li>Correct inaccurate information</li>
-<li>Delete information we hold about you</li>
-<li>Restrict or object to certain processing</li>
-<li>Provide your information in a portable, machine-readable format</li>
-<li>Withdraw consent you previously gave</li>
+<li>Request access to and a copy of your personal information.</li>
+<li>Request correction of inaccurate personal information.</li>
+<li>Request deletion of your personal information.</li>
+<li>Request restriction of or object to certain processing activities.</li>
+<li>Request a portable copy of your personal information, where applicable.</li>
+<li>Withdraw consent where processing is based on consent.</li>
 </ul>
-<p>If you have an account, most of this is available directly in the App. Otherwise, email <strong>huijuli2025@gmail.com</strong> with the subject line "Privacy Request", stating which game the request concerns. We respond within 30 days, or within the period required by your local law. We may ask for information to verify that the request comes from you, but we will never ask for your payment card number, password, or a government identity document.</p>
+<p>To exercise your privacy rights, please contact <a href="mailto:funjo@funjo.cn">funjo@funjo.cn</a> with the subject "Privacy Request" and identify the relevant game. We will respond within the time required by applicable law. We may request information reasonably necessary to verify your identity and locate the relevant data, but will not ask for your account password, full payment card number, or government identity document as part of our ordinary verification process.</p>
 <h3>9.2 California and other US state residents</h3>
-<p>If you live in California, Colorado, Connecticut, Utah, Virginia or another state with a comprehensive privacy law, you also have the right to know the categories and specific pieces of personal information we have collected, the right to delete it, the right to correct it, the right to opt out of the sale or sharing of personal information, and the right not to be discriminated against for exercising these rights.</p>
-<p><strong>We do not sell personal information in exchange for money.</strong> Because we show personalized advertising, some laws treat disclosure of advertising identifiers to our advertising partners as "sharing" or as a "sale" for cross-context behavioural advertising. You can opt out as described in Section 6.3, or by emailing us. We honour opt-out preference signals, including the Global Privacy Control, where technically feasible. Account data, including your email address, is never shared with advertising partners and is not part of any sale or sharing.</p>
+<p>Under applicable US state privacy laws, you may have additional rights, including rights to know or access personal information, correct inaccuracies, request deletion, and exercise applicable opt-out rights without unlawful discrimination.</p>
+<p>We do not sell personal information in exchange for money. Under applicable US state privacy laws, you may have the right to opt out of the sale or sharing of personal information or its use for targeted advertising. For privacy-related requests, please contact us at <a href="mailto:funjo@funjo.cn">funjo@funjo.cn</a>.</p>
 <h3>9.3 Data portability and access</h3>
-<p>If you have an account, you can request an export of your account data and synced progress in a machine-readable format. We provide it within 30 days.</p>
+<p>Where applicable law provides a right to data portability or access, you may request a copy of your account data and other personal information subject to that right by contacting us as described in Section 9.1.</p>
 <h3>9.4 Account deletion</h3>
-<p>You can delete your account at any time from within the App, or by emailing us. When you do:</p>
+<p>For Apps that support game accounts, you may request deletion of your account and associated personal information at any time through the in-app account settings. This account deletion process also applies to automatically generated guest accounts, where applicable, even if you have not linked a Google or Apple account.</p>
+<p>Upon account deletion:</p>
 <ul>
-<li>Your account record, email address, display name, and synced game progress are deleted from our servers</li>
-<li>Your local device data is removed when you uninstall the App or clear its data</li>
-<li>We may retain limited records where the law requires it, such as transaction records for tax and accounting, and minimal logs needed to prevent fraud and abuse</li>
-<li>Deletion is irreversible; progress stored only on our servers cannot be recovered afterwards</li>
+<li>Your account information, including your guest account identifier or linked account identifier as applicable, associated account mappings, server-side game save data, and other associated personal information will be deleted, subject to applicable legal retention requirements.</li>
+<li>Where applicable, authorization associated with Sign in with Apple will be revoked.</li>
+<li>We may retain certain records as permitted or required by applicable laws, including for tax compliance, accounting, security, and fraud prevention.</li>
+<li>Account deletion is irreversible, and deleted account data and server-side game progress cannot be recovered.</li>
 </ul>
-<p>Guest progress that was never synced is unaffected by account deletion, because we never held it.</p>
+<p>You may request deletion of your account or personal information, including information associated with a guest profile, by contacting us at <a href="mailto:funjo@funjo.cn?subject=Account%20Deletion%20Request">funjo@funjo.cn</a> without reinstalling the App. Please include the name of the relevant game so we can identify your request. We may need to verify account ownership before processing the request. We will inform you of the expected processing time and respond in accordance with applicable legal requirements.</p>
+<p>Where relevant data is processed on our behalf by service providers, we will request its deletion in accordance with applicable legal requirements. Local game data may be removed separately as described in Section 9.5.</p>
 <h3>9.5 Deletion without an account</h3>
-<p>If you never created an account, you can delete all game data by uninstalling the App or clearing its data in your device settings. Advertising identifiers can be reset or deleted in your device settings at any time.</p>
+<p>If you play an App that does not create a game account, you may delete locally stored game data by uninstalling the App or clearing its local data, where supported by your device. If an App automatically generates a guest account, you may delete that account and its associated personal information as described in Section 9.4, even if you have never linked a third-party account. Uninstalling an App is not the same as requesting account deletion.</p>
+<p>If you wish to request deletion of personal information collected through our Apps, please contact us at <a href="mailto:funjo@funjo.cn">funjo@funjo.cn</a>. We will process your request in accordance with applicable privacy laws.</p>
+<p>You may also manage your advertising identifiers and tracking permissions through your device settings.</p>
 <h2 id="section-10">10. Children's Privacy</h2>
-<p>Our Apps are not directed to children under 13 (or under 16 in the EEA and UK, where applicable), and we do not knowingly collect personal information from children. If the store listing for a particular App indicates that it is directed to children, that App does not serve personalized advertising, does not collect advertising identifiers for advertising purposes, and does not offer account creation.</p>
-<p>If you believe a child has provided us with personal information, contact <strong>huijuli2025@gmail.com</strong> and we will delete the account and associated data promptly.</p>
+<p>Our Apps are intended for adult audiences and are not specifically directed to children. We do not knowingly collect personal information from children in violation of applicable privacy laws.</p>
+<p>If we become aware that we have collected personal information from a child without the authorization required by applicable law, we will take appropriate steps to delete such information.</p>
+<p>If you are a parent or legal guardian and believe that your child has provided personal information to us, please contact us at <a href="mailto:funjo@funjo.cn">funjo@funjo.cn</a>.</p>
 <h2 id="section-11">11. Data Retention</h2>
+<p>We retain personal information only for as long as reasonably necessary to fulfill the purposes described in this Privacy Policy, subject to applicable legal, regulatory, and legitimate business requirements.</p>
 <ul>
-<li><strong>Account data</strong> (identifier, email, display name): retained while your account is active, and deleted within 30 days of an account deletion request.</li>
-<li><strong>Synced game progress:</strong> retained while your account is active, and deleted with the account.</li>
-<li><strong>Support correspondence:</strong> up to 24 months after the enquiry is resolved.</li>
-<li><strong>Aggregated analytics:</strong> kept in aggregate or de-identified form, under our providers' default retention periods.</li>
-<li><strong>Purchase records:</strong> as long as required by tax and accounting law.</li>
-<li><strong>Local device data:</strong> on your device until you delete it or uninstall the App.</li>
-<li><strong>Backups:</strong> residual copies may persist in encrypted backups for a limited period (typically no more than 90 days) before being overwritten.</li>
+<li><strong>Account data:</strong> retained while your account remains active and deleted following account deletion, including automatically generated guest account identifiers and associated account data, subject to applicable retention requirements.</li>
+<li><strong>Server-side game save data:</strong> retained as necessary to maintain game continuity and account functionality, and deleted following account deletion, subject to applicable retention requirements.</li>
+<li><strong>Privacy-related correspondence:</strong> retained for as long as necessary to respond to and process your privacy-related requests.</li>
+<li><strong>Analytics, advertising, attribution, and diagnostic data:</strong> retained for the periods necessary to fulfill the relevant processing purposes, subject to applicable data retention settings and third-party privacy policies.</li>
+<li><strong>Notification-related data:</strong> retained for as long as necessary to provide and administer notification services, subject to applicable retention settings and requirements.</li>
+<li><strong>Privacy preferences:</strong> retained for as long as necessary to record and respect your choices and demonstrate compliance with applicable requirements.</li>
+<li><strong>Purchase records:</strong> retained as necessary for transaction verification, accounting, tax compliance, and fraud prevention.</li>
+<li><strong>Local device data:</strong> retained on your device until you delete it or remove the App, subject to device backup settings.</li>
+<li><strong>Backups:</strong> residual copies may remain in secure backups until they are deleted or overwritten in accordance with applicable backup retention schedules.</li>
 </ul>
 <h2 id="section-12">12. Security</h2>
-<p>We take reasonable technical and organisational measures to protect information against loss, misuse and unauthorised access. Data transmitted between the Apps and our servers is encrypted in transit using HTTPS/TLS, and account data is stored on infrastructure that encrypts data at rest. Access to server-side data is limited to personnel who need it for the purposes described in this policy.</p>
-<p>No method of transmission or storage is completely secure, and we cannot guarantee absolute security. If a breach affects your personal information, we will notify you and the relevant authorities as required by applicable law.</p>
+<p>We take reasonable technical and organizational measures to protect personal information against loss, misuse, unauthorized access, modification, and disclosure. Data transmitted between our Apps and our servers is protected using HTTPS/TLS, and account information is stored on encrypted infrastructure. Access to server-side information is restricted to authorized personnel who need it for the purposes described in this Privacy Policy.</p>
+<p>No method of electronic transmission or storage is completely secure, and we cannot guarantee absolute security. If a personal information breach occurs, we will take appropriate action and provide notifications where required by applicable law.</p>
 <h2 id="section-13">13. International Transfers</h2>
-<p>We are based in China and our service providers operate in various countries, including the United States. Information, including account data and synced progress, may therefore be transferred to and processed outside the country where you live. Where required, such transfers are covered by appropriate safeguards such as the European Commission's Standard Contractual Clauses.</p>
+<p>We and our third-party partners may process and store personal information in countries outside the country in which you reside, including the United States. These countries may have different data protection laws.</p>
+<p>Where applicable law requires safeguards for international transfers, we will apply appropriate safeguards, such as applicable standard contractual clauses or other legally recognized transfer mechanisms.</p>
 <h2 id="section-14">14. Third-Party Links</h2>
-<p>Our Apps and this page may contain links to third-party websites and services. We are not responsible for their privacy practices. We encourage you to read the privacy policy of every service you use. This policy applies only to information collected through our Apps.</p>
+<p>Our Apps and this website may contain links to external third-party websites or services. These external websites and services are governed by their own privacy policies.</p>
+<p>We encourage you to review their privacy policies before providing any personal information.</p>
 <h2 id="section-15">15. Changes to This Policy</h2>
-<p>We may update this policy from time to time, for example when we add a new game, a new sign-in method, a new service provider, or a new way of storing data. When we do, we revise the "Last updated" date and version number at the top of this page. If a change materially affects your rights — for example a new category of data collection or a new purpose of use — we will notify you in-app or by email before it takes effect, and where required by law we will ask for your consent. Continued use of an App after an update takes effect means you accept the revised policy.</p>
+<p>We may update this Privacy Policy from time to time to reflect changes in our Apps, data processing practices, legal requirements, or platform policies.</p>
+<p>When we make changes, we will update the "Last Updated" date and version number displayed at the top of this Privacy Policy.</p>
+<p>If a change materially affects your privacy rights or how we process your personal information, we will provide appropriate notice and obtain your consent where required by applicable laws or platform requirements.</p>
 <h2 id="section-16">16. Contact Us</h2>
-<p>Questions, requests or complaints about this policy or our data practices:</p>
+<p>If you have questions, requests, or concerns regarding this Privacy Policy or our data processing practices, please contact us:</p>
 <ul>
-<li><strong>Legal entity:</strong> Qujiang (Beijing) Technology Co., Ltd. (趣匠(北京)科技有限公司)</li>
-<li><strong>Developer name:</strong> funsmith</li>
-<li><strong>Address:</strong> Room 1007, Building 2, Courtyard 2, 8 Dongsanhuan North Road, Chaoyang District, Beijing 100020, China</li>
-<li><strong>Email:</strong> huijuli2025@gmail.com</li>
+<li><strong>Legal entity:</strong> Funsmith(Beijing) Technology Co., Ltd. (趣匠(北京)科技有限公司)</li>
+<li><strong>Google Play developer name:</strong> funsmith</li>
+<li><strong>Apple App Store developer name:</strong> Funsmith(Beijing) Technology Co., Ltd.</li>
+<li><strong>Address:</strong> Room 1007, 9th Floor, No. 6 Yi, Chaowai Street, Chaoyang District, Beijing 100020, China</li>
+<li><strong>Email:</strong> <a href="mailto:funjo@funjo.cn">funjo@funjo.cn</a></li>
 </ul>
-<p>If you are in the EEA or the UK and are not satisfied with our response, you have the right to lodge a complaint with your local data protection authority.</p>
-<hr/>
-<p>© 2026 Qujiang (Beijing) Technology Co., Ltd. All rights reserved. Developer name on Google Play: funsmith</p>
-    </article>
+<p>If you are in the EEA, the UK, or Switzerland, you may also have the right to lodge a complaint with your competent data protection authority.</p>
+<p>© 2026 Funsmith(Beijing) Technology Co., Ltd. All rights reserved.</p>
+</article>
   </main>
-
-  <footer>
-    <div class="footer-links">
-      <div>Contact</div>
-      <a href="privacy.html">Privacy</a>
-      <a href="terms.html">User Terms</a>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <a class="footer-brand" href="index.html"><span class="brand-mark" style="background:#fff;box-shadow:0 4px 10px rgba(23,26,33,.12);"><img src="icons/funsmith-logo.png" alt="FUN SMITH logo" style="width:100%;height:100%;object-fit:contain;border-radius:10px;display:block;"></span>趣匠科技</a>
+      <nav class="footer-links2" aria-label="Footer navigation">
+        <a href="index.html">Home</a>
+        <a href="index.html#games">Our Games</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms of Service</a>
+      </nav>
     </div>
-    <div class="copyright">
-      <span>© 2026 FUN SMITH. ALL RIGHTS RESERVED.</span>
-      <span class="lang">English</span>
-    </div>
+    <div class="footer-copy">© 2026 趣匠（北京）科技有限公司 · Qujiang (Beijing) Technology Co., Ltd. · Developer funsmith</div>
   </footer>
 </body>
 </html>
-
